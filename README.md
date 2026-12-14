@@ -196,7 +196,7 @@ Full Coral language specification: [corallanguage.org/spec/](https://corallangua
 
 ## Complex Test Cases
 
-Ready to go beyond the built-in samples? See **[test-cases.md](test-cases.md)** for ten more complex programs with full explanations and expected output, covering:
+Ready to go beyond the built-in samples? See **[tests/test-cases.md](tests/test-cases.md)** for ten more complex programs with full explanations and expected output, covering:
 
 - Sentinel-controlled loops and running averages
 - Min/max search in arrays
