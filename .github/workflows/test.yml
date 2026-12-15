@@ -1,0 +1,25 @@
+# Runs the Coral Sim unit tests (npm test) on GitHub Actions.
+# See tests/README.md for what the suite covers.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # No install step: the suite uses only Node's built-in test runner.
+      - run: npm test

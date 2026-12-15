@@ -12,6 +12,12 @@ npm test
 
 While fixing a bug, `npm run test:watch` reruns the tests on every save. There's nothing to `npm install`: the suite uses only Node's built-in `node:test` and `node:assert`.
 
+### On GitHub
+
+`.github/workflows/test.yml` runs `npm test` on every push to `main`, every pull request into `main`, and on demand from the **Actions** tab (**Tests → Run workflow**). Each commit and pull request shows ✅ or ❌.
+
+GitHub Pages still publishes `main` even if the tests fail. To keep broken code off the live site, work on branches and add a rule for `main` (**Settings → Rules → Rulesets**, or **Settings → Branches**) that requires the **test** check to pass before merging.
+
 ## What's here
 
 | File | What it checks |
@@ -41,14 +47,3 @@ There's **one execution engine**. Every user function call, including one inside
 - **A bug you aren't fixing yet:** write the test for the correct behavior and pass `{ todo: 'why' }` as its second argument. Node reports it without failing the run. When the bug is fixed, delete the `todo` so the test guards the fix.
 - **Every bug fix:** add a test that fails before the fix and passes after.
 - **When you change `coral-core.js` or `coral.js`:** bump both `?v=` numbers in `index.html` together.
-
-## Not covered yet
-
-In rough priority order:
-
-1. **CI:** a GitHub Actions workflow running `npm test` on every push and pull request. The site deploys straight from `main`, so this is the safety net.
-2. **Lexer and parser units:** tricky tokens (`//` inside strings, `.5`, negative literals), operator precedence and `for` headers.
-3. **Runtime semantics:** integer division, int and float coercion, `with N decimal places`, and dynamic `.size`.
-4. **Step-trace snapshots:** the sequence of highlighted lines and steps students see when stepping through a program.
-5. **Flowchart:** `buildFlowchartGraph` shapes and edges, and `wrapText` label wrapping.
-6. **Page and accessibility:** screen-reader narration (`describeStep`), the wrong-case keyword hint and the 10,000-line output limit. These live in `coral.js`. Playwright tests could load programs through `?code=…&input=…&autorun`, with `@axe-core/playwright` re-checking WCAG 2.1 AA across the themes.
