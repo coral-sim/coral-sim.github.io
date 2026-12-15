@@ -1,0 +1,13 @@
+{
+  "name": "coral-sim",
+  "private": true,
+  "description": "Coral language simulator (static site). Node is used only to run the test suite.",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:watch": "node --test --watch tests/*.test.js"
+  }
+}

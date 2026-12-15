@@ -209,6 +209,8 @@ Ready to go beyond the built-in samples? See **[tests/test-cases.md](tests/test-
 - Temperature conversion table with functions
 - Two-pass array algorithm (count values above average)
 
+Every program in that file is checked automatically by the test suite. See **[tests/README.md](tests/README.md)** for how to run the tests (`npm test`) and add new ones.
+
 ---
 
 ## Acknowledgments
